@@ -1,0 +1,31 @@
+server:
+  port: 8085
+
+app:
+  kafka:
+    bootstrap-servers: localhost:9092
+    group-id: notification-service
+    topics:
+      orders: orders
+      users: user-registered     # (your earlier naming)
+      products: products
+  notify:
+    email:
+      base-url: http://localhost:9099          # fake email provider
+      api-key: test-key
+      from: "ababd2123@gmail.com"
+spring:
+  mail:
+    host: smtp.gmail.com          # or smtp.office365.com, email-smtp.us-east-1.amazonaws.com (SES)
+    port: 587                     # 587 (STARTTLS), 465 (SSL)
+    username: ababd2123@gmail.com
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
+
+

@@ -1,0 +1,24 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/shop
+
+app:
+  jwt:
+    secret: ThisIsASecretKeyWith512BitsLengthOrMoreSecure!
+  product:
+    # product-service base
+  kafka:
+    bootstrap-servers: localhost:9092
+    group-id: order-service
+    topics:
+      orders: orders   # topic for order events
+
+logging:
+  level:
+    root: INFO
